@@ -10,6 +10,7 @@ jobs:
   gemini:
     if: contains(github.event.comment.body, '@gemini-cli') && github.event.comment.author_association == 'OWNER'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
       issues: write
@@ -20,6 +21,10 @@ jobs:
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           prompt: ${{ github.event.comment.body }}
+          settings: |
+            {
+              "approvalMode": "yolo"
+            }
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_CLI_TRUST_WORKSPACE: "true"

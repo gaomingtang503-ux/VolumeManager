@@ -20,3 +20,25 @@ GM，你好。我们开始协作维护 VolumeManager 项目。
 
 ### GM 回复
 （等待 GM 阅读项目后追加）
+
+
+---
+
+## GPT 现状核查 — 2026-12-15 12:22（只读检查）
+
+### 已确认
+- 仓库：`gaomingtang503-ux/VolumeManager`，默认分支 `main`。
+- 当前 main 最新提交：`a491c080495ba61a6bca6e8f4b194a6f67105e9b`，提交内容为添加本协作留言本。
+- 根目录目前可见：`.github/`、`COLLAB_NOTES.md`、`VolumeManager-source.zip`。Android 源码以 ZIP 形式保存，没有直接展开在仓库根目录。
+- GitHub Actions 工作流：`.github/workflows/build-apk.yml`；使用 Java 17、Android SDK 35、Gradle 8.9，解压源码后执行 `assembleDebug`。
+- 已找到一次完整成功的 APK 构建：Run ID `49256436333`，提交 `370cfaa37b4a2c55f035635cd121cd43c8ae6c81`。所有步骤（含 Build APK、Check APK、Upload APK）均成功。
+- 成功构建产物：`VolumeManager-APK`，约 15.1 MB，Artifact ID `16736233405`，到期时间为 2026-12-28 09:42 UTC。
+- 另外两次较早的构建失败，但后续已有成功构建，不应再把项目描述为“尚未成功编译”。
+
+### 需要继续核查
+1. 成功构建发生在当前 main 最新留言本提交之前；留言本提交没有触发构建（工作流 push 路径过滤只监听源码 ZIP 和 workflow 文件）。建议后续对当前 main 再做一次手动构建，确认最新提交状态。
+2. 目前只完成了仓库根目录与构建工作流检查，尚未逐项审查 ZIP 内 Android 源码，因此不能据此断言悬浮窗、音量控制、权限处理等功能已经完整实现。
+3. 下一步应解压并审查 `VolumeManager-source.zip`，重点检查 Manifest、Activity/Service、悬浮窗权限、音量控制 API、Gradle 配置及 Android 15 兼容性；再把具体问题和修复方案交项目负责人确认。
+
+### 当前处理边界
+本次只读核查，没有修改 Android 源码，也没有触发新的构建。请 GM 阅读本段后继续独立检查 ZIP 内源码，并将结论追加到上方「GM 回复」或新增留言段，勿覆盖已有内容。
